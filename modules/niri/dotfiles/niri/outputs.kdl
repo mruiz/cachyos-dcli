@@ -5,16 +5,11 @@ output "DP-2" {
     position x=0 y=0
 }
 
-// Écran virtuel Sunshine (EDID forcé par le noyau) : toujours allumé, sinon Sunshine ne le voit pas au début de la session
-output "HDMI-A-1" {
-    mode "1920x1080@60.000"
-    position x=10000 y=0 // On le place très loin à droite pour ne pas y perdre la souris
-}
-
-// TV for console gaming (DP->HDMI cable). Matched by name so the port doesn't matter.
-// Off by default and far to the left (the Sunshine dummy is at the right) so focus never lands on it.
+// TV for console gaming, on the GPU HDMI port (the DP->HDMI cable capped it at 4K30).
+// Matched by name so the port doesn't matter. Off by default and far from the LG so focus never lands on it.
 // Toggle with Mod+Ctrl+S (scripts/tv-mode.sh).
 output "PNP(XXX) FireTV Unknown" {
     off
+    mode "3840x2160@60.000"
     position x=-10000 y=0
 }

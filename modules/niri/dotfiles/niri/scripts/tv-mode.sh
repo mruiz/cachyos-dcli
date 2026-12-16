@@ -17,7 +17,7 @@ else
     setsid "$(dirname "$0")/audio-follow-focus.sh" & echo $! >"$AUDIO_PID"
     notify-send -i input-gaming "Mode console" "TV allumée"
     steam steam://open/bigpicture &
-    # windowrules.kdl sends Big Picture to the Sunshine dummy (HDMI-A-1): move it to the TV instead.
+    # Big Picture may already be open elsewhere: move it to the TV.
     for _ in $(seq 30); do
         id=$(niri msg --json windows | jq -r '.[] | select(.app_id == "steam" and (.title | test("Big\\sPicture"))) | .id' | head -1)
         [ -n "$id" ] && { niri msg action move-window-to-monitor --id "$id" "$tv"; niri msg action focus-window --id "$id"; break; }

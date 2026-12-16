@@ -57,10 +57,10 @@ window-rule {
 }
 
 window-rule {
-    // Une seule ligne match = ET (deux lignes = OU : toutes les fenêtres Steam iraient sur le faux écran).
+    // Une seule ligne match = ET (deux lignes = OU : toutes les fenêtres Steam iraient sur la TV).
     // \s couvre les espaces insécables du titre Steam.
     match app-id="^steam$" title=r#"^Steam\s:\smode\sBig\sPicture$"#
-    open-on-output "HDMI-A-1"
+    open-on-output "PNP(XXX) FireTV Unknown"
 }
 
 window-rule {
