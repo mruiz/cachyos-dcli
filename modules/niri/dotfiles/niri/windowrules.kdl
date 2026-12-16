@@ -53,11 +53,13 @@ window-rule {
     match title="^Jeu.*" // Ou le nom spécifique de ton jeu
 
     open-fullscreen true
+    open-focused true // sinon le jeu s'ouvre dans une colonne voisine et la vue reste sur Big Picture
 }
 
 window-rule {
-    match app-id="steam"
-    match title="Steam : mode Big Picture"
+    // Une seule ligne match = ET (deux lignes = OU : toutes les fenêtres Steam iraient sur le faux écran).
+    // \s couvre les espaces insécables du titre Steam.
+    match app-id="^steam$" title=r#"^Steam\s:\smode\sBig\sPicture$"#
     open-on-output "HDMI-A-1"
 }
 
