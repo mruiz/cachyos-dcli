@@ -1,2 +1,5 @@
 # Generated per-machine state and configuration backups
 /state/
+
+# DMS plugin clone cache (re-cloned from plugins.lock.json)
+modules/niri/dotfiles/DankMaterialShell/plugins/.repos/

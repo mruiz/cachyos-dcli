@@ -22,6 +22,10 @@ packages:
 - stremio-bin
 - solidcraft-bin
 - wev
+- thunderbird
+- recomplauncher-bin
+- etcher-bin
+- wordcraft
 exclude: []
 conflicts: []
 pre_install_hook: null
