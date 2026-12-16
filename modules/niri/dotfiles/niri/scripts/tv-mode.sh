@@ -11,7 +11,12 @@ if [ "$on" = true ]; then
     niri msg output "$tv" off && notify-send -i input-gaming "Mode console" "TV éteinte"
 else
     niri msg output "$tv" on
-    niri msg action focus-monitor "$tv"   # new windows open on the focused monitor
     notify-send -i input-gaming "Mode console" "TV allumée"
     steam steam://open/bigpicture &
+    # windowrules.kdl sends Big Picture to the Sunshine dummy (HDMI-A-1): move it to the TV instead.
+    for _ in $(seq 30); do
+        id=$(niri msg --json windows | jq -r '.[] | select(.app_id == "steam" and (.title | test("Big\\sPicture"))) | .id' | head -1)
+        [ -n "$id" ] && { niri msg action move-window-to-monitor --id "$id" "$tv"; niri msg action focus-window --id "$id"; break; }
+        sleep 0.5
+    done
 fi
