@@ -20,6 +20,7 @@ binds {
     Mod+B hotkey-overlay-title="Open Browser" { spawn "brave"; }
     Mod+Shift+Z hotkey-overlay-title="Open Zed Editor" { spawn "sh" "-c" "$HOME/.config/niri/Scripts/zed-resize-fix.sh"; }
     Mod+S hotkey-overlay-title="Open Steam" { spawn "steam"; }
+    Mod+Ctrl+S hotkey-overlay-title="Toggle TV console mode" { spawn "sh" "-c" "$HOME/.config/niri/scripts/tv-mode.sh"; }
     Mod+Ctrl+C hotkey-overlay-title="Open OpenCode" { spawn "kitty" "opencode"; }
     Mod+Ctrl+Return { spawn "kitty" "--class=floating-kitty"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }

@@ -9,3 +9,11 @@ output "HDMI-A-1" {
     off
     position x=10000 y=0 // On le place très loin à droite pour ne pas y perdre la souris
 }
+
+// TV for console gaming (DP->HDMI cable). Matched by name so the port doesn't matter.
+// Off by default and far to the left (the Sunshine dummy is at the right) so focus never lands on it.
+// Toggle with Mod+Ctrl+S (scripts/tv-mode.sh).
+output "PNP(XXX) FireTV Unknown" {
+    off
+    position x=-10000 y=0
+}
