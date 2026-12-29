@@ -1,0 +1,15 @@
+# Moonshine game streaming, on trial next to Sunshine
+# https://github.com/hgaiser/moonshine
+
+description: Moonshine game streaming (isolated session per stream), on trial next to Sunshine
+
+packages:
+  - moonshine-bin # AUR
+
+# No service here on purpose: Moonshine and Sunshine use the same ports (47984, 47989, 48010...),
+# so only one can run at a time. Stop Sunshine, then start Moonshine by hand:
+#   sudo systemctl start moonshine@$USER
+# To replace Sunshine for good, enable moonshine@<user> and remove Sunshine from
+# gaming/sunshine, gaming/gaming-packages and niri's startup.kdl.
+
+conflicts: []
