@@ -1,6 +1,7 @@
 // Start up Commands
 
-spawn-at-startup "dms" "run"
+// Own service: an OOM kill of an app started from dms must not take the lock screen down.
+spawn-at-startup "systemd-run" "--user" "--collect" "--unit=dms-session" "--slice=app-dms.slice" "-p" "OOMPolicy=continue" "-p" "Restart=on-failure" "-p" "RestartSec=2" "-p" "PartOf=graphical-session.target" "/usr/bin/dms" "run"
 // spawn-at-startup "qs" "-c" "noctalia-shell"
 spawn-at-startup "sunshine"
 // spawn-sh-at-startup "/home/don/.config/niri/Scripts/zed-resize-fix.sh"
